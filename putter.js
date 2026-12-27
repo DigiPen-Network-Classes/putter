@@ -4,6 +4,7 @@
 // we actually used in CS 261 and execute them, recording passes and fails.
 
 import axios from 'axios';
+import { describeRequestError } from './request-error.js';
 import http from 'http';
 
 // file system work with promises
@@ -205,7 +206,7 @@ async function doRequest(folder, item) {
             httpAgent: new http.Agent({ keepAlive: false })
         });
     } catch(err) {
-        log(error(`${req.method} request to ${url} failed: ${err}`));
+        log(error(`${req.method} request to ${url} failed: ${describeRequestError(err)}`));
         process.exit(1);
     }
 }
