@@ -27,7 +27,10 @@ if [ "$RUN_NUMBER" == "2" ] && [ -n "$KEEP_GOING" ]; then
 fi
 
 case $RUN_NUMBER in
-    2 | 3 | 3old | 4 | 4old) 
+    2 | 3)
+        FILENAME="examples/CS261_Assignment${RUN_NUMBER}.json"
+        ;;
+    3old | 4 | 4old)
         FILENAME="examples/CS261_Assignment${RUN_NUMBER}_Postman.json"
         ;;
     6 | 6old)

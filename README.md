@@ -23,18 +23,18 @@ npm install
 
 1. Start up your CS 261 project 
  
-     `node assignment2`
+     `node user-service.js`
 2. Run the tests with the appropriate postman input file
 
-    `node putter run path/to/CS261_Assignment2_Postman.json`
+    `node putter run path/to/CS261_Assignment2.json`
 
 3. Were there problems? Run in --verbose mode to get a bunch of output:
 
-    `node putter run --verbose path/to/CS261_Assignment2_Postman.json`
+    `node putter run --verbose path/to/CS261_Assignment2.json`
 
 4. Want to see everything that fails, not just the first problem? Use --keep-going:
 
-    `node putter run --keep-going path/to/CS261_Assignment2_Postman.json`
+    `node putter run --keep-going path/to/CS261_Assignment2.json`
 
     This runs every test, lists the failures, and shows how many passed. Tests build
     on each other, so one problem (say, login not working) can cause many failures:
