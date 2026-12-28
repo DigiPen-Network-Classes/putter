@@ -32,6 +32,17 @@ npm install
 
     `node putter run --verbose path/to/CS261_Assignment2_Postman.json`
 
+4. Want to see everything that fails, not just the first problem? Use --keep-going:
+
+    `node putter run --keep-going path/to/CS261_Assignment2_Postman.json`
+
+    This runs every test, lists the failures, and shows how many passed. Tests build
+    on each other, so one problem (say, login not working) can cause many failures:
+    fix the first one and run it again. Add `--points 75` to scale the result to a score
+    out of 75.
+
+    `./runAssignment 2 --keep-going` does the same for Assignment 2, score included.
+
 ## History
 
 For a course that I'm teaching, the assignments are graded in part by testing

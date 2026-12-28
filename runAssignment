@@ -1,19 +1,29 @@
 #!/bin/bash
 set -e
 if [ "$#" -lt 1 ]; then
-    echo "Usage: ./runAssignment (assignmentNumber) (studentName) (--verbose)"
+    echo "Usage: ./runAssignment (assignmentNumber) (studentName) (--verbose) (--keep-going)"
     exit 1
 fi
 TERM="cs261-s26"
 RUN_NUMBER="$1"
-STUDENT_NAME="$2"
-VERBOSE_FLAG="$3"
+shift
+STUDENT_NAME=""
+BE_VERBOSE=""
+KEEP_GOING=""
 
-# verbosity check
-if [ "$VERBOSE_FLAG" == "--verbose" ] || [ "$STUDENT_NAME" == "--verbose" ]; then
-  BE_VERBOSE="--verbose"
-else
-  BE_VERBOSE=""
+# flags can be in any order, anything else is the student name
+for ARG in "$@"; do
+  case $ARG in
+    --verbose) BE_VERBOSE="--verbose" ;;
+    --keep-going) KEEP_GOING="--keep-going" ;;
+    --*) echo "Unknown option $ARG"; exit 1 ;;
+    *) STUDENT_NAME="$ARG" ;;
+  esac
+done
+
+# assignments with a functionality score get it when running everything
+if [ "$RUN_NUMBER" == "2" ] && [ -n "$KEEP_GOING" ]; then
+  KEEP_GOING="--keep-going --points 75"
 fi
 
 case $RUN_NUMBER in
@@ -21,7 +31,7 @@ case $RUN_NUMBER in
         FILENAME="examples/CS261_Assignment${RUN_NUMBER}_Postman.json"
         ;;
     6 | 6old)
-        if [ -z "$STUDENT_NAME" ] || [ "$STUDENT_NAME" == "--verbose" ]; then
+        if [ -z "$STUDENT_NAME" ]; then
           echo "Error: studentName is required for assignment 6"
           exit 1
         fi
@@ -34,7 +44,7 @@ case $RUN_NUMBER in
 esac
 
 if [[ "$RUN_NUMBER" == "6" || "$RUN_NUMBER" == "6old" ]]; then
-  node putter run "$FILENAME" --address "$STUDENT_NAME.$TERM.meancat.com" --https $BE_VERBOSE
+  node putter run "$FILENAME" --address "$STUDENT_NAME.$TERM.meancat.com" --https $BE_VERBOSE $KEEP_GOING
 else
-  node putter run "$FILENAME" $BE_VERBOSE
+  node putter run "$FILENAME" $BE_VERBOSE $KEEP_GOING
 fi

@@ -161,3 +161,63 @@ test('user id and session should not be same', ()=> {
         pm.expect(jsonData.session).to.not.be.equal(pm.environment.get('userId'));
     })
 });
+
+
+test('eql passes for matching values', ()=> {
+    let pm = new PM();
+    pm.expect('a').to.eql('a');
+    pm.expect({ a: [1, { b: 2 }] }).to.eql({ a: [1, { b: 2 }] });
+});
+
+test('eql fails for different values', ()=> {
+    let pm = new PM();
+    expect(()=> pm.expect('a').to.eql('b')).toThrow();
+    expect(()=> pm.expect(1).to.eql('1')).toThrow();
+    expect(()=> pm.expect(undefined).to.eql('a')).toThrow();
+    expect(()=> pm.expect({ a: [1, 2] }).to.eql({ a: [1, 3] })).toThrow();
+});
+
+test('not eql passes for different values and fails for matching ones', ()=> {
+    let pm = new PM();
+    pm.expect('a').to.not.eql('b');
+    expect(()=> pm.expect({ a: 1 }).to.not.eql({ a: 1 })).toThrow();
+});
+
+test('not empty fails for empty values', ()=> {
+    let pm = new PM();
+    expect(()=> pm.expect('').to.not.be.empty).toThrow();
+    expect(()=> pm.expect([]).to.not.be.empty).toThrow();
+    expect(()=> pm.expect({}).to.not.be.empty).toThrow();
+    expect(()=> pm.expect(undefined).to.not.be.empty).toThrow();
+    expect(()=> pm.expect(null).to.not.be.empty).toThrow();
+});
+
+test('not empty passes for values with content', ()=> {
+    let pm = new PM();
+    pm.expect('abc').to.not.be.empty;
+    pm.expect([0]).to.not.be.empty;
+    pm.expect({ a: 1 }).to.not.be.empty;
+    pm.expect(1).to.not.be.empty; // numeric ids are allowed
+});
+
+test('empty passes only for empty values', ()=> {
+    let pm = new PM();
+    pm.expect('').to.be.empty;
+    pm.expect([]).to.be.empty;
+    pm.expect({}).to.be.empty;
+    expect(()=> pm.expect('abc').to.be.empty).toThrow();
+    expect(()=> pm.expect([0]).to.be.empty).toThrow();
+    expect(()=> pm.expect({ a: 1 }).to.be.empty).toThrow();
+});
+
+test('keepGoing records failures and carries on', ()=> {
+    let pm = new PM();
+    pm.keepGoing = true;
+    pm.test('bad', ()=> { pm.expect('a').to.equal('b'); });
+    pm.test('good', ()=> { pm.expect('a').to.equal('a'); });
+
+    expect(pm.testCounter).toBe(1);
+    expect(pm.failures.length).toBe(1);
+    expect(pm.failures[0].testName).toBe('bad');
+    expect(pm.failures[0].reason).toMatch(/a vs. b/);
+});
