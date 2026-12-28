@@ -1,0 +1,5 @@
+# bash fails on CRLF, so keep these LF even when checked out on Windows
+runAssignment text eol=lf
+runPutter text eol=lf
+getlatest.sh text eol=lf
+create-user text eol=lf

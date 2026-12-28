@@ -1,8 +1,7 @@
 {
 	"info": {
-		"_postman_id": "2b220f48-4f4d-4183-97ae-1f279dc31d71",
-		"name": "CS261 Assignment 2",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+		"version": "2.0",
+		"name": "CS261 Assignment 2"
 	},
 	"item": [
 		{
@@ -15,47 +14,46 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a user ID', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.not.be.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"testUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the password', function() {\r",
-									"    pm.expect(jsonData).to.have.property('password');\r",
-									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"testPassword\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.equal(pm.environment.get(\"testAvatar\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('ID is not the same as the username', function() {\r",
-									"    pm.expect(jsonData.username).to.not.equal(jsonData.id);\r",
-									"});\r",
-									"\r",
-									"pm.test('ID is not the same as the password', function() {\r",
-									"    pm.expect(jsonData.password).to.not.equal(jsonData.id);\r",
-									"});\r",
-									"\r",
-									"pm.test('ID is not the same as the avatar', function() {\r",
-									"    pm.expect(jsonData.avatar).to.not.equal(jsonData.id);\r",
-									"});\r",
-									"\r",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a user ID', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.not.be.empty;",
+									"});",
+									"",
+									"pm.test('should return the username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"testUser\"));",
+									"});",
+									"",
+									"pm.test('should return the password', function() {",
+									"    pm.expect(jsonData).to.have.property('password');",
+									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"testPassword\"));",
+									"});",
+									"",
+									"pm.test('should return the avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.equal(pm.environment.get(\"testAvatar\"));",
+									"});",
+									"",
+									"pm.test('ID is not the same as the username', function() {",
+									"    pm.expect(jsonData.username).to.not.equal(jsonData.id);",
+									"});",
+									"",
+									"pm.test('ID is not the same as the password', function() {",
+									"    pm.expect(jsonData.password).to.not.equal(jsonData.id);",
+									"});",
+									"",
+									"pm.test('ID is not the same as the avatar', function() {",
+									"    pm.expect(jsonData.avatar).to.not.equal(jsonData.id);",
+									"});",
+									"",
 									"pm.environment.set(\"userId\", jsonData.id);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						},
 						{
@@ -66,8 +64,7 @@
 									"pm.environment.set(\"testUser\", \"user\" + digits);",
 									"pm.environment.set(\"testPassword\", \"password\" + digits);",
 									"pm.environment.set(\"testAvatar\", \"avi\" + digits);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -80,25 +77,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								""
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Create succeeds with distinct second user",
@@ -107,30 +91,29 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a user ID', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.not.be.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test('should not have the same user ID as the first user', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.not.equal(pm.environment.get('userId'));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the correct username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"otherUser\"));\r",
-									"});\r",
-									"\r",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a user ID', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.not.be.empty;",
+									"});",
+									"",
+									"pm.test('should not have the same user ID as the first user', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.not.equal(pm.environment.get('userId'));",
+									"});",
+									"",
+									"pm.test('should return the correct username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"otherUser\"));",
+									"});",
+									"",
 									"pm.environment.set(\"otherUserId\", jsonData.id);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						},
 						{
@@ -141,8 +124,7 @@
 									"pm.environment.set(\"otherUser\", \"user\" + digits);",
 									"pm.environment.set(\"otherPassword\", \"password\" + digits);",
 									"pm.environment.set(\"otherAvatar\", \"avi\" + digits);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -155,25 +137,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{otherUser}}\",\n\"password\": \"{{otherPassword}}\",\n\"avatar\": \"{{otherAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								""
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Create fails with duplicate user",
@@ -182,20 +151,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 409\", function () {\r",
-									"    pm.response.to.have.status(409);\r",
+									"pm.test(\"status code is 409\", function () {",
+									"    pm.response.to.have.status(409);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -208,24 +167,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Create fails with missing password",
@@ -234,11 +181,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -251,24 +197,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"missing{{testUser}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -282,37 +216,36 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a session', function() {\r",
-									"    pm.expect(jsonData).to.have.property('session');\r",
-									"    pm.expect(jsonData.session).to.not.be.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test('user ID and session should not be the same', function() {\r",
-									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('username and session should not be the same', function() {\r",
-									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"testUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('password and session should not be the same', function() {\r",
-									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"testPassword\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should not return the user ID', function() {\r",
-									"    pm.expect(jsonData).to.not.have.property('userId');\r",
-									"});\r",
-									"\r",
-									"pm.environment.set(\"session\", jsonData.session);\r",
+									"let jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a session', function() {",
+									"    pm.expect(jsonData).to.have.property('session');",
+									"    pm.expect(jsonData.session).to.not.be.empty;",
+									"});",
+									"",
+									"pm.test('user ID and session should not be the same', function() {",
+									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('username and session should not be the same', function() {",
+									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"testUser\"));",
+									"});",
+									"",
+									"pm.test('password and session should not be the same', function() {",
+									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"testPassword\"));",
+									"});",
+									"",
+									"pm.test('should not return the user ID', function() {",
+									"    pm.expect(jsonData).to.not.have.property('userId');",
+									"});",
+									"",
+									"pm.environment.set(\"session\", jsonData.session);",
 									"pm.environment.set(\"originalSession\", jsonData.session);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -325,24 +258,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login succeeds with a second login with different session",
@@ -351,24 +272,23 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a session', function() {\r",
-									"    pm.expect(jsonData).to.have.property('session');\r",
-									"    pm.expect(jsonData.session).to.not.be.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test('new session ID is different from old session ID', function() {\r",
-									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"session\"));\r",
-									"});\r",
-									"\r",
+									"let jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a session', function() {",
+									"    pm.expect(jsonData).to.have.property('session');",
+									"    pm.expect(jsonData.session).to.not.be.empty;",
+									"});",
+									"",
+									"pm.test('new session ID is different from old session ID', function() {",
+									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"session\"));",
+									"});",
+									"",
 									"pm.environment.set(\"session\", jsonData.session);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -381,24 +301,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login succeeds with second user with different session/token",
@@ -407,24 +315,23 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a session', function() {\r",
-									"    pm.expect(jsonData).to.have.property('session');\r",
-									"    pm.expect(jsonData.session).to.not.be.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test('session should not match the first user session', function() {\r",
-									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"session\"));\r",
-									"});\r",
-									"\r",
+									"let jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a session', function() {",
+									"    pm.expect(jsonData).to.have.property('session');",
+									"    pm.expect(jsonData.session).to.not.be.empty;",
+									"});",
+									"",
+									"pm.test('session should not match the first user session', function() {",
+									"    pm.expect(jsonData.session).to.not.be.equal(pm.environment.get(\"session\"));",
+									"});",
+									"",
 									"pm.environment.set(\"otherSession\", jsonData.session);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -437,24 +344,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{otherUser}}\",\n\"password\": \"{{otherPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login fails with bad password",
@@ -463,11 +358,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -480,24 +374,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}{{testPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login fails with bad username",
@@ -506,11 +388,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -523,24 +404,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}{{testUser}}\",\n\"password\": \"{{testPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login fails with no username",
@@ -549,11 +418,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -566,24 +434,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"password\": \"{{testPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login fails with no password",
@@ -592,11 +448,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -609,24 +464,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -640,39 +483,35 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"testUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test password', function() {\r",
-									"    pm.expect(jsonData).to.have.property('password');\r",
-									"    pm.expect(jsonData.password).to.eql(pm.environment.get(\"testPassword\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"testAvatar\"));\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return test user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('should return test username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"testUser\"));",
+									"});",
+									"",
+									"pm.test('should return test password', function() {",
+									"    pm.expect(jsonData).to.have.property('password');",
+									"    pm.expect(jsonData.password).to.eql(pm.environment.get(\"testPassword\"));",
+									"});",
+									"",
+									"pm.test('should return test user avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"testAvatar\"));",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -682,25 +521,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving a different user succeeds",
@@ -709,38 +535,34 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should not return other password', function() {\r",
-									"    pm.expect(jsonData).not.to.have.property('password');\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return other user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));",
+									"});",
+									"",
+									"pm.test('should return other username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));",
+									"});",
+									"",
+									"pm.test('should return other avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));",
+									"});",
+									"",
+									"pm.test('should not return other password', function() {",
+									"    pm.expect(jsonData).not.to.have.property('password');",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -750,25 +572,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{otherUserId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with no session",
@@ -777,40 +586,23 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
 						"body": {
-							"mode": "raw",
 							"raw": ""
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with bad session",
@@ -819,18 +611,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
-									"});\r",
-									""
-								],
-								"type": "text/javascript"
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -840,25 +627,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with old session",
@@ -867,18 +641,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
-									"});\r",
-									""
-								],
-								"type": "text/javascript"
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -888,25 +657,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{originalSession}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with bad ID (valid session)",
@@ -915,17 +671,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
+									"pm.test(\"status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -935,25 +687,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/xxx{{otherUserId}}xxx",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"xxx{{otherUserId}}xxx"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/xxx{{otherUserId}}xxx"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with bad ID (bad session)",
@@ -962,17 +701,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -982,25 +717,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/xxx{{otherUserId}}xxx",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"xxx{{otherUserId}}xxx"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/xxx{{otherUserId}}xxx"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -1014,42 +736,38 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"testUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"testAvatar\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user password', function() {\r",
-									"    pm.expect(jsonData).to.have.property('password');\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the correct test user password', function() {\r",
-									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"testPassword\"));\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return test user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('should return test username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"testUser\"));",
+									"});",
+									"",
+									"pm.test('should return test user avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"testAvatar\"));",
+									"});",
+									"",
+									"pm.test('should return test user password', function() {",
+									"    pm.expect(jsonData).to.have.property('password');",
+									"});",
+									"",
+									"pm.test('should return the correct test user password', function() {",
+									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"testPassword\"));",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1059,30 +777,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{testUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{testUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{testUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching for a different user succeeds",
@@ -1091,38 +791,34 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return other avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should not return other password', function() {\r",
-									"    pm.expect(jsonData).not.to.have.property('password');\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return other user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));",
+									"});",
+									"",
+									"pm.test('should return other username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));",
+									"});",
+									"",
+									"pm.test('should return other avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));",
+									"});",
+									"",
+									"pm.test('should not return other password', function() {",
+									"    pm.expect(jsonData).not.to.have.property('password');",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1132,30 +828,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{otherUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with no session",
@@ -1164,54 +842,23 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
 						"body": {
-							"mode": "raw",
 							"raw": ""
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{otherUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with bad session",
@@ -1220,26 +867,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1249,30 +883,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{otherUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with bad username (valid session)",
@@ -1281,17 +897,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
+									"pm.test(\"status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1301,30 +913,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username=xx{{testUser}}xx",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "xx{{testUser}}xx"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username=xx{{testUser}}xx"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with bad username (bad session)",
@@ -1333,17 +927,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1353,30 +943,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username=xx{{testUser}}xx",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "xx{{testUser}}xx"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username=xx{{testUser}}xx"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with no username (valid session)",
@@ -1385,17 +957,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1405,24 +973,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -1436,33 +992,32 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should not change the user ID', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the new username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"newUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the new password', function() {\r",
-									"    pm.expect(jsonData).to.have.property('password');\r",
-									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"newPassword\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the new avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.equal(pm.environment.get(\"newAvatar\"));\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should not change the user ID', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('should return the new username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"newUser\"));",
+									"});",
+									"",
+									"pm.test('should return the new password', function() {",
+									"    pm.expect(jsonData).to.have.property('password');",
+									"    pm.expect(jsonData.password).to.equal(pm.environment.get(\"newPassword\"));",
+									"});",
+									"",
+									"pm.test('should return the new avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.equal(pm.environment.get(\"newAvatar\"));",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						},
 						{
@@ -1473,8 +1028,7 @@
 									"pm.environment.set(\"newUser\", \"renamed\" + digits);",
 									"pm.environment.set(\"newPassword\", \"password\" + digits);",
 									"pm.environment.set(\"newAvatar\", \"avi\" + digits);"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1487,25 +1041,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\",\n\"username\": \"{{newUser}}\",\n\"password\": \"{{newPassword}}\",\n\"avatar\": \"{{newAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails on different user",
@@ -1514,20 +1055,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 403\", function () {\r",
-									"    pm.response.to.have.status(403);\r",
+									"pm.test(\"status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1540,25 +1071,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\",\n\"avatar\": \"{{newAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{otherUserId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with no session",
@@ -1567,20 +1085,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1593,25 +1101,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with bad session",
@@ -1620,20 +1115,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1646,25 +1131,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\",\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with bad username (valid session)",
@@ -1673,20 +1145,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 403\", function () {\r",
-									"    pm.response.to.have.status(403);\r",
+									"pm.test(\"status code is 403\", function () {",
+									"    pm.response.to.have.status(403);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1699,25 +1161,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\",\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/xx{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"xx{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/xx{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with bad username (bad session)",
@@ -1726,20 +1175,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1752,25 +1191,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}{{session}}\",\n\"username\": \"{{testUser}}\",\n\"password\": \"{{testPassword}}\",\n\"avatar\": \"{{testAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/xx{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"xx{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/xx{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Changes to first user persist after failed calls",
@@ -1779,39 +1205,35 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return new username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"newUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return new password', function() {\r",
-									"    pm.expect(jsonData).to.have.property('password');\r",
-									"    pm.expect(jsonData.password).to.eql(pm.environment.get(\"newPassword\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return new avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"newAvatar\"));\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return test user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('should return new username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"newUser\"));",
+									"});",
+									"",
+									"pm.test('should return new password', function() {",
+									"    pm.expect(jsonData).to.have.property('password');",
+									"    pm.expect(jsonData.password).to.eql(pm.environment.get(\"newPassword\"));",
+									"});",
+									"",
+									"pm.test('should return new avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"newAvatar\"));",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1821,25 +1243,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "No changes to other user after failed calls",
@@ -1848,38 +1257,34 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = JSON.parse(responseBody);\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return test user id', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return original username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return original avatar', function() {\r",
-									"    pm.expect(jsonData).to.have.property('avatar');\r",
-									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should not return password', function() {\r",
-									"    pm.expect(jsonData).to.not.have.property('password');\r",
+									"var jsonData = JSON.parse(responseBody);",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return test user id', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"otherUserId\"));",
+									"});",
+									"",
+									"pm.test('should return original username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.eql(pm.environment.get(\"otherUser\"));",
+									"});",
+									"",
+									"pm.test('should return original avatar', function() {",
+									"    pm.expect(jsonData).to.have.property('avatar');",
+									"    pm.expect(jsonData.avatar).to.eql(pm.environment.get(\"otherAvatar\"));",
+									"});",
+									"",
+									"pm.test('should not return password', function() {",
+									"    pm.expect(jsonData).to.not.have.property('password');",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -1889,25 +1294,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{otherUserId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{otherUserId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with missing avatar",
@@ -1916,11 +1308,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1933,25 +1324,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\",\n\"username\": \"{{newUser}}\",\n\"password\": \"{{newPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -1965,21 +1343,20 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return a session', function() {\r",
-									"    pm.expect(jsonData).to.have.property('session');\r",
-									"});\r",
-									"\r",
-									"if (jsonData.session) {\r",
-									"    pm.environment.set(\"session\", jsonData.session);\r",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return a session', function() {",
+									"    pm.expect(jsonData).to.have.property('session');",
+									"});",
+									"",
+									"if (jsonData.session) {",
+									"    pm.environment.set(\"session\", jsonData.session);",
 									"}"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -1992,24 +1369,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{newUser}}\",\n\"password\": \"{{newPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Login fails with old username",
@@ -2018,18 +1383,17 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
-									"});\r",
-									"\r",
-									"// if this login was wrongly accepted, it replaced our session: use the new one,\r",
-									"// so that this mistake does not fail the tests that follow\r",
-									"var jsonData = pm.response.json();\r",
-									"if (jsonData && jsonData.session) {\r",
-									"    pm.environment.set(\"session\", jsonData.session);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
+									"});",
+									"",
+									"// if this login was wrongly accepted, it replaced our session: use the new one,",
+									"// so that this mistake does not fail the tests that follow",
+									"var jsonData = pm.response.json();",
+									"if (jsonData && jsonData.session) {",
+									"    pm.environment.set(\"session\", jsonData.session);",
 									"}"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -2042,24 +1406,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{testUser}}\",\n\"password\": \"{{newPassword}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/login",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"login"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/login"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching for new username succeeds",
@@ -2068,29 +1420,25 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"var jsonData = pm.response.json();\r",
-									"\r",
-									"pm.test(\"status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the original user ID', function() {\r",
-									"    pm.expect(jsonData).to.have.property('id');\r",
-									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"userId\"));\r",
-									"});\r",
-									"\r",
-									"pm.test('should return the new username', function() {\r",
-									"    pm.expect(jsonData).to.have.property('username');\r",
-									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"newUser\"));\r",
+									"var jsonData = pm.response.json();",
+									"",
+									"pm.test(\"status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('should return the original user ID', function() {",
+									"    pm.expect(jsonData).to.have.property('id');",
+									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"userId\"));",
+									"});",
+									"",
+									"pm.test('should return the new username', function() {",
+									"    pm.expect(jsonData).to.have.property('username');",
+									"    pm.expect(jsonData.username).to.equal(pm.environment.get(\"newUser\"));",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2100,30 +1448,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{newUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{newUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{newUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching for old username fails",
@@ -2132,17 +1462,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
+									"pm.test(\"status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2152,30 +1478,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{testUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{testUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{testUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Create fails with the new username",
@@ -2184,11 +1492,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 409\", function () {\r",
-									"    pm.response.to.have.status(409);\r",
+									"pm.test(\"status code is 409\", function () {",
+									"    pm.response.to.have.status(409);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -2201,24 +1508,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{newUser}}\",\n\"password\": \"{{newPassword}}\",\n\"avatar\": \"{{newAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -2232,17 +1527,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2252,25 +1543,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"constructor\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with session \"__proto__\"",
@@ -2279,17 +1557,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2299,25 +1573,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"__proto__\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Searching fails with session \"constructor\"",
@@ -2326,17 +1587,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2346,30 +1603,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"constructor\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							],
-							"query": [
-								{
-									"key": "username",
-									"value": "{{otherUser}}"
-								}
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users?username={{otherUser}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with session \"constructor\"",
@@ -2378,11 +1617,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 401\", function () {\r",
-									"    pm.response.to.have.status(401);\r",
+									"pm.test(\"status code is 401\", function () {",
+									"    pm.response.to.have.status(401);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -2395,25 +1633,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"constructor\",\n\"username\": \"{{newUser}}\",\n\"password\": \"{{newPassword}}\",\n\"avatar\": \"{{newAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Retrieving fails with ID \"constructor\" (valid session)",
@@ -2422,17 +1647,13 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
+									"pm.test(\"status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -2442,25 +1663,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/constructor",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"constructor"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/constructor"
 						}
-					},
-					"response": []
+					}
 				}
 			]
 		},
@@ -2474,11 +1682,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 409\", function () {\r",
-									"    pm.response.to.have.status(409);\r",
+									"pm.test(\"status code is 409\", function () {",
+									"    pm.response.to.have.status(409);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -2491,24 +1698,12 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"username\": \"{{otherUser}}\",\n\"password\": \"different{{otherPassword}}\",\n\"avatar\": \"{{otherAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users"
 						}
-					},
-					"response": []
+					}
 				},
 				{
 					"name": "Updating fails with taken username",
@@ -2517,11 +1712,10 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"status code is 409\", function () {\r",
-									"    pm.response.to.have.status(409);\r",
+									"pm.test(\"status code is 409\", function () {",
+									"    pm.response.to.have.status(409);",
 									"});"
-								],
-								"type": "text/javascript"
+								]
 							}
 						}
 					],
@@ -2534,47 +1728,14 @@
 							}
 						],
 						"body": {
-							"mode": "raw",
 							"raw": "{\n\"session\": \"{{session}}\",\n\"username\": \"{{otherUser}}\",\n\"password\": \"{{newPassword}}\",\n\"avatar\": \"{{newAvatar}}\"\n}"
 						},
 						"url": {
-							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}",
-							"protocol": "http",
-							"host": [
-								"{{address}}"
-							],
-							"port": "{{port}}",
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{userId}}"
-							]
+							"raw": "http://{{address}}:{{port}}/api/v1/users/{{userId}}"
 						}
-					},
-					"response": []
+					}
 				}
 			]
-		}
-	],
-	"event": [
-		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
 		}
 	],
 	"variable": [
