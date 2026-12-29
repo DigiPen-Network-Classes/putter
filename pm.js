@@ -46,6 +46,12 @@ class Response {
     }
 }
 
+function formatWithType(value) {
+    if (value === null || value === undefined) return String(value);
+    const text = typeof value === 'string' ? JSON.stringify(value) : String(value);
+    return `${text} (${typeof value})`;
+}
+
 // a very (very) slim set of Expectations; ideally this should use expect or jest or
 // some sort of actual library, but for now this is what I have time for.
 class Expectation {
@@ -81,7 +87,8 @@ class Expectation {
     equal(expected) {
         let success = this.considerNegative(this.actual === expected);
         if (!success) {
-            throw new Error(`expected${this.printNot()} to be equal, ${this.actual} vs. ${expected}`);
+            const format = typeof this.actual === typeof expected ? String : formatWithType;
+            throw new Error(`expected${this.printNot()} to be equal, ${format(this.actual)} vs. ${format(expected)}`);
         }
     }
     

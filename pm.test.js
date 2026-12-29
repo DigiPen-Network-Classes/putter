@@ -113,6 +113,13 @@ test('failed to return username', ()=>{
     }).toThrow();
 });
 
+test('equal shows both types when values look alike', () => {
+    const pm = new PM();
+    expect(() => pm.expect(4200).to.equal('4200')).toThrow('4200 (number) vs. "4200" (string)');
+    expect(() => pm.expect('4200').to.equal(4200)).toThrow('"4200" (string) vs. 4200 (number)');
+    expect(() => pm.expect(4200).to.equal(4200n)).toThrow('4200 (number) vs. 4200 (bigint)');
+});
+
 test('id is not same as username', ()=> {
     let pm = new PM();
     let jsonData = { username: "username", id: "somethingElse"};
