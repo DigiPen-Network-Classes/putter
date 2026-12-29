@@ -14,6 +14,8 @@ import { substituteString, convertHeaders } from './variables.js';
 
 import { createVM, sandbox } from './vm.js';
 
+import { countTests, calculateScore } from './results.js';
+
 
 // chalk prints pretty colors for console
 import chalk from 'chalk';
@@ -31,6 +33,11 @@ let verboseMode = false;
 let addressOverride = undefined;
 let httpsOverride = false;
 let portOverride = undefined;
+let keepGoing = false;
+let pointsAvailable = undefined;
+
+// when we're not stopping for failures, don't let one stuck request hang the whole run
+const KEEP_GOING_TIMEOUT_MS = 10000;
 
 async function getVersion() {
     try {
@@ -55,6 +62,8 @@ program
     .option('--address <value>', 'override URL address')
     .option('--port <value>', 'override URL port')
     .option('--https', 'use https')
+    .option('--keep-going', 'run every test instead of stopping at the first failure, then show totals')
+    .option('--points <value>', 'with --keep-going: scale the total to a score out of this many points')
     .action((filename, options) => {
         verboseMode = options.verbose;
         if (verboseMode) {
@@ -71,6 +80,15 @@ program
         portOverride = options.port;
         if (portOverride) {
             log(error(`Forcing Port ${portOverride} instead of default`));
+        }
+        keepGoing = options.keepGoing === true;
+        sandbox.pm.keepGoing = keepGoing;
+        if (options.points !== undefined) {
+            pointsAvailable = Number(options.points);
+            if (!keepGoing || !(pointsAvailable > 0)) {
+                log(error("--points needs a number above 0, and only works with --keep-going"));
+                process.exit(1);
+            }
         }
         log(`processing ${filename}`);
         fs.readFile(filename)
@@ -110,6 +128,11 @@ async function doRun(postObj) {
         for(let itemIdx = 0; itemIdx < folder.item.length; itemIdx++) {
             let item = folder.item[itemIdx];
             process.stdout.write(`\tItem: ${item.name}...`);
+
+            if (keepGoing) {
+                await runItemKeepGoing(folder, item);
+                continue;
+            }
             
             await doPreRequestEvent(folder, item);
             
@@ -119,8 +142,58 @@ async function doRun(postObj) {
             log(success("passed!"));
         } 
     }
+    if (keepGoing) {
+        printTotals();
+        return;
+    }
     // if we're here, we were successful!
     log(success(`Test run successful! Ran ${sandbox.pm.testCounter} tests.`));
+}
+
+// run one item, recording its failures instead of quitting.
+// Every test the item declares ends up as either passed or failed.
+async function runItemKeepGoing(folder, item) {
+    const pm = sandbox.pm;
+    const failuresBefore = pm.failures.length;
+    const finishedBefore = pm.testCounter + failuresBefore;
+
+    let problem = undefined;
+    try {
+        await doPreRequestEvent(folder, item);
+        let response = await doRequest(folder, item);
+        await evaluateTests(folder, item, response);
+    } catch(err) {
+        problem = err.message;
+    }
+
+    // the request failed or the script crashed: whatever didn't run counts as failed
+    const declared = countTests(item);
+    const finished = pm.testCounter + pm.failures.length - finishedBefore;
+    for (let i = finished; i < declared; i++) {
+        pm.failures.push({ testName: `test ${i + 1} of ${declared} did not run`, reason: problem ?? "script ended early" });
+    }
+
+    const failures = pm.failures.slice(failuresBefore);
+    if (failures.length === 0) {
+        log(success("passed!"));
+        return;
+    }
+    log(error(`${failures.length} of ${declared} failed!`));
+    failures.forEach(f => log(error(`\t\t${f.testName}: ${f.reason}`)));
+}
+
+function printTotals() {
+    const passed = sandbox.pm.testCounter;
+    const failed = sandbox.pm.failures.length;
+    const total = passed + failed;
+    const color = failed === 0 ? success : error;
+    log(color(`Passed ${passed} of ${total} tests, ${failed} failed.`));
+    if (pointsAvailable !== undefined) {
+        log(color(`Score: ${calculateScore(passed, total, pointsAvailable)} / ${pointsAvailable}`));
+    }
+    if (failed > 0) {
+        process.exitCode = 1;
+    }
 }
 
 // process the 'variable' section, loading some values
@@ -217,9 +290,13 @@ async function doRequest(folder, item) {
             validateStatus: (s) => {
                 return s < 500; // 5xx errors will throw an error and bail on the whole thing
             },
+            timeout: keepGoing ? KEEP_GOING_TIMEOUT_MS : 0,
             httpAgent: new http.Agent({ keepAlive: false })
         });
     } catch(err) {
+        if (keepGoing) {
+            throw err;
+        }
         log(error(`${req.method} request to ${url} failed: ${describeRequestError(err)}`));
         process.exit(1);
     }
@@ -257,6 +334,9 @@ async function evaluateTests(folder, item, resp) {
             try {
                 await createVM().run(script);
             } catch(err) {
+                if (keepGoing) {
+                    throw err;
+                }
                 printEnvironment();
                 log(error(`Test "${folder.name} - ${item.name}": tests failed! Quitting!`));
                 log(error(err));

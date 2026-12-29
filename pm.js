@@ -8,13 +8,22 @@ export class PM {
         this.environment = new Map();
         this.collectionVariables = this.environment; // postman has two distinct things here but we only really want to use one
         this.response = new Response();
-        this.testCounter = 0;
+        this.testCounter = 0; // tests that passed
+        this.keepGoing = false; // record failures instead of throwing?
+        this.failures = []; // { testName, reason }, only used by keepGoing
     }
 
     test(testName, testFunc) {
         let pm = this;
-        testFunc();
-        this.testCounter++;
+        try {
+            testFunc();
+            this.testCounter++;
+        } catch(err) {
+            if (!this.keepGoing) {
+                throw err;
+            }
+            this.failures.push({ testName, reason: err.message });
+        }
     }
     
     expect(obj) {
@@ -62,9 +71,9 @@ class Expectation {
 
     // is actual empty or not?
     get empty() {
-        let success = this.considerNegative({} == this.actual) || this.isEmptyIterable();
+        let success = this.considerNegative(this.isEmpty());
         if (!success) {
-            throw new Error(`expected to be${this.isNegative ? " not" : ""} empty, but wasn't`);
+            throw new Error(`expected to be${this.isNegative ? " not" : ""} empty, but was ${JSON.stringify(this.actual)}`);
         }
     }
     
@@ -78,7 +87,10 @@ class Expectation {
     
     // "deep equal"
     eql(expected) {
-        return deepEqual(this.actual, expected);
+        let success = this.considerNegative(deepEqual(this.actual, expected));
+        if (!success) {
+            throw new Error(`expected${this.printNot()} to be deeply equal, ${JSON.stringify(this.actual)} vs. ${JSON.stringify(expected)}`);
+        }
     }
     
     property(propertyName) {
@@ -115,12 +127,15 @@ class Expectation {
         return b === true;
     }
     
-    // borrowed from jest implementation
-    isEmptyIterable() {
-        if (typeof(this.actual[Symbol.iterator]) !== 'function') {
-            return false;
+    // nothing at all, or a string/array/object with nothing in it.
+    // numbers and booleans are values, so they're never empty.
+    isEmpty() {
+        if (this.actual === null || this.actual === undefined) {
+            return true;
         }
-        const firstIter = this.actual[Symbol.iterator]().next();
-        return firstIter.done;
+        if (typeof(this.actual) === 'string' || typeof(this.actual) === 'object') {
+            return Object.keys(this.actual).length === 0;
+        }
+        return false;
     }
 }
