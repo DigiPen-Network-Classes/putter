@@ -4,6 +4,7 @@
 // we actually used in CS 261 and execute them, recording passes and fails.
 
 import axios from 'axios';
+import { describeRequestError } from './request-error.js';
 import http from 'http';
 
 // file system work with promises
@@ -92,7 +93,21 @@ program
         log(`processing ${filename}`);
         fs.readFile(filename)
             .then(async data => {
-                let postObj = JSON.parse(data);
+                let postObj;
+                try {
+                    postObj = JSON.parse(data);
+                } catch(err) {
+                    log(error(`Could not parse "${filename}" as JSON.`));
+                    log("Start your assignment separately and give putter the Postman collection JSON file.");
+                    log("For assignment 2, try the following command.");
+                    log("  node putter run examples/CS261_Assignment2_Postman.json");
+                    if (verboseMode) {
+                        log(error(err.stack));
+                    } else {
+                        log("Use --verbose to see the JSON error.");
+                    }
+                    process.exit(1);
+                }
                 log(`Loaded file ${chalk.green(postObj.info.name)}`);
                 await doRun(postObj);
             })
@@ -282,7 +297,7 @@ async function doRequest(folder, item) {
         if (keepGoing) {
             throw err;
         }
-        log(error(`${req.method} request to ${url} failed: ${err}`));
+        log(error(`${req.method} request to ${url} failed: ${describeRequestError(err)}`));
         process.exit(1);
     }
 }
